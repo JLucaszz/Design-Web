@@ -1,6 +1,6 @@
 # Tabela Brasil
 
-Simulador de campeonato de pontos corridos feito com Vue 3, Vite, Pinia e Vue Router. Edite os placares das 30 partidas e acompanhe a classificação, estatísticas e desempenho do seu time favorito em tempo real. Os resultados e o clube favorito ficam salvos no `localStorage` do navegador.
+Simulador de campeonato de pontos corridos feito com Vue 3, Vite, Pinia e Vue Router. Edite os placares das 42 partidas e acompanhe a classificação, estatísticas e desempenho do seu time favorito em tempo real. Os resultados e o clube favorito ficam salvos no `localStorage` do navegador.
 
 ## Executar localmente
 

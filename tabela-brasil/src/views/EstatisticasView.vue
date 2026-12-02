@@ -1,5 +1,6 @@
 <script setup>
 import { computed } from 'vue'
+import IconeSimples from '../components/IconeSimples.vue'
 import { useTabelaStore } from '../stores/tabelaStore'
 
 const tabelaStore = useTabelaStore()
@@ -13,10 +14,10 @@ const destaques = computed(() => {
 
   const melhor = (comparador) => [...times].sort(comparador)[0]
   return [
-    { titulo: 'Líder', detalhe: 'Mais pontos conquistados', time: tabelaStore.classificacao[0], icone: '🏆' },
-    { titulo: 'Melhor ataque', detalhe: 'Mais gols marcados', time: melhor((a, b) => b.golsPro - a.golsPro || b.saldoGols - a.saldoGols), icone: '⚽', metrica: (time) => `${time.golsPro} gols` },
-    { titulo: 'Melhor defesa', detalhe: 'Menos gols sofridos', time: melhor((a, b) => a.golsContra - b.golsContra || b.saldoGols - a.saldoGols), icone: '🧤', metrica: (time) => `${time.golsContra} sofridos` },
-    { titulo: 'Melhor saldo', detalhe: 'Diferença de gols', time: melhor((a, b) => b.saldoGols - a.saldoGols), icone: '📈', metrica: (time) => `${time.saldoGols > 0 ? '+' : ''}${time.saldoGols} SG` }
+    { titulo: 'Líder', detalhe: 'Mais pontos conquistados', time: tabelaStore.classificacao[0], icone: 'trofeu' },
+    { titulo: 'Melhor ataque', detalhe: 'Mais gols marcados', time: melhor((a, b) => b.golsPro - a.golsPro || b.saldoGols - a.saldoGols), icone: 'bola', metrica: (time) => `${time.golsPro} gols` },
+    { titulo: 'Melhor defesa', detalhe: 'Menos gols sofridos', time: melhor((a, b) => a.golsContra - b.golsContra || b.saldoGols - a.saldoGols), icone: 'luva', metrica: (time) => `${time.golsContra} sofridos` },
+    { titulo: 'Melhor saldo', detalhe: 'Diferença de gols', time: melhor((a, b) => b.saldoGols - a.saldoGols), icone: 'grafico', metrica: (time) => `${time.saldoGols > 0 ? '+' : ''}${time.saldoGols} SG` }
   ]
 })
 
@@ -46,7 +47,7 @@ const mediaGols = computed(() =>
     <div class="stat-highlights">
       <article v-for="destaque in destaques" :key="destaque.titulo" class="highlight-card card">
         <div class="highlight-top">
-          <span class="highlight-icon">{{ destaque.icone }}</span>
+          <span class="highlight-icon"><IconeSimples :nome="destaque.icone" /></span>
           <span class="highlight-label">{{ destaque.titulo }}</span>
         </div>
         <template v-if="destaque.time">

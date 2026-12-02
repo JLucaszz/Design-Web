@@ -9,6 +9,9 @@ const rodadaSelecionada = ref(1)
 const rodada = computed(() =>
   rodadasStore.rodadas.find((item) => item.numero === Number(rodadaSelecionada.value))
 )
+const timeDeFolga = computed(() =>
+  rodadasStore.times.find((time) => time.id === rodada.value?.folga)
+)
 const partidasConcluidas = computed(() =>
   rodada.value.partidas.filter(
     (partida) => partida.golsMandante !== null && partida.golsVisitante !== null
@@ -72,7 +75,12 @@ function atualizarPlacar(partidaId, campo, valor) {
           @atualizar="(campo, valor) => atualizarPlacar(partida.id, campo, valor)"
         />
       </div>
-      <p class="round-tip"><span>↗</span> Os resultados ficam salvos automaticamente neste dispositivo.</p>
+      <footer class="round-footer">
+        <p v-if="timeDeFolga" class="round-bye">
+          <strong>{{ timeDeFolga.nome }}</strong> folga nesta rodada.
+        </p>
+        <p class="round-tip"><span>↗</span> Os resultados ficam salvos automaticamente neste dispositivo.</p>
+      </footer>
     </section>
   </section>
 </template>
@@ -168,8 +176,19 @@ function atualizarPlacar(partidaId, campo, valor) {
   gap: 11px;
 }
 
-.round-tip {
-  margin: 17px 0 0;
+.round-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 17px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line-soft);
+}
+
+.round-tip,
+.round-bye {
+  margin: 0;
   color: var(--muted);
   font-size: 11px;
 }
@@ -179,6 +198,10 @@ function atualizarPlacar(partidaId, campo, valor) {
   color: var(--green);
 }
 
+.round-bye strong {
+  color: var(--ink);
+}
+
 @media (max-width: 720px) {
   .round-panel {
     padding: 15px;
@@ -186,6 +209,13 @@ function atualizarPlacar(partidaId, campo, valor) {
 
   .matches-grid {
     grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 540px) {
+  .round-footer {
+    align-items: flex-start;
+    flex-direction: column;
   }
 }
 </style>

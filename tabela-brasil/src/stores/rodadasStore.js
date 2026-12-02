@@ -26,10 +26,13 @@ function criarPrimeiroTurno() {
       if (mandante && visitante) confrontos.push([mandante, visitante])
     }
 
+    const indiceFolga = ordem.indexOf(null)
+    const folga = indiceFolga === -1 ? null : ordem[ordem.length - 1 - indiceFolga]
     ordem = [ordem[0], ordem.at(-1), ...ordem.slice(1, -1)]
 
     return {
       numero: indice + 1,
+      folga,
       partidas: confrontos.map(([mandante, visitante], partidaIndice) => ({
         id: `r${indice + 1}-p${partidaIndice + 1}`,
         mandante,
@@ -46,6 +49,7 @@ function criarRodadas() {
   const rodadasPorTurno = primeiroTurno.length
   const returno = primeiroTurno.map((rodada, indice) => ({
     numero: indice + rodadasPorTurno + 1,
+    folga: rodada.folga,
     partidas: rodada.partidas.map((partida, partidaIndice) => ({
       id: `r${indice + rodadasPorTurno + 1}-p${partidaIndice + 1}`,
       mandante: partida.visitante,
@@ -89,7 +93,9 @@ function carregarRodadas() {
     console.warn('Os placares salvos são inválidos. O campeonato foi reiniciado.')
   }
 
-  return estruturaValida ? dados : criarRodadas()
+  return estruturaValida
+    ? dados.map((rodada, indice) => ({ ...rodada, folga: estruturaBase[indice].folga }))
+    : estruturaBase
 }
 
 export const useRodadasStore = defineStore('rodadas', () => {
