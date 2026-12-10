@@ -1,6 +1,6 @@
 <script setup>
 import { computed } from 'vue'
-import IconeSimples from '../components/IconeSimples.vue'
+import Icones from '../components/Icones.vue'
 import { useFavoritosStore } from '../stores/favoritosStore'
 import { useRodadasStore } from '../stores/rodadasStore'
 import { useTabelaStore } from '../stores/tabelaStore'
@@ -127,7 +127,7 @@ function resultado(partida) {
         </article>
       </div>
       <div v-else class="history-empty">
-        <span class="empty-ball"><IconeSimples nome="bola" /></span>
+        <span class="empty-ball"><Icones nome="bola" /></span>
         <strong>A temporada está só começando</strong>
         <p>Quando você preencher os placares, os resultados do {{ time.nome }} aparecem aqui.</p>
       </div>

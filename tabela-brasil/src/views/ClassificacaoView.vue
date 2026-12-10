@@ -1,6 +1,6 @@
 <script setup>
 import { computed } from 'vue'
-import IconeSimples from '../components/IconeSimples.vue'
+import Icones from '../components/Icones.vue'
 import { useRodadasStore } from '../stores/rodadasStore'
 import { useTabelaStore } from '../stores/tabelaStore'
 import { useFavoritosStore } from '../stores/favoritosStore'
@@ -39,11 +39,11 @@ function resetarCampeonato() {
 
     <div class="summary-row">
       <div class="summary-card card">
-        <span class="summary-icon"><IconeSimples nome="bola" /></span>
+        <span class="summary-icon"><Icones nome="bola" /></span>
         <span><strong>{{ partidasConcluidas }}<small>/{{ totalPartidas }}</small></strong><small>jogos concluídos</small></span>
       </div>
       <div class="summary-card card">
-        <span class="summary-icon"><IconeSimples nome="trofeu" /></span>
+        <span class="summary-icon"><Icones nome="trofeu" /></span>
         <span><strong>{{ classificacao[0]?.nome ?? '—' }}</strong><small>líder do campeonato</small></span>
       </div>
       <div class="summary-card card">

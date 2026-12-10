@@ -1,6 +1,6 @@
 <script setup>
 import { computed } from 'vue'
-import IconeSimples from '../components/IconeSimples.vue'
+import Icones from '../components/Icones.vue'
 import { useTabelaStore } from '../stores/tabelaStore'
 
 const tabelaStore = useTabelaStore()
@@ -47,7 +47,7 @@ const mediaGols = computed(() =>
     <div class="stat-highlights">
       <article v-for="destaque in destaques" :key="destaque.titulo" class="highlight-card card">
         <div class="highlight-top">
-          <span class="highlight-icon"><IconeSimples :nome="destaque.icone" /></span>
+          <span class="highlight-icon"><Icones :nome="destaque.icone" /></span>
           <span class="highlight-label">{{ destaque.titulo }}</span>
         </div>
         <template v-if="destaque.time">

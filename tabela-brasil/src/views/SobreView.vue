@@ -1,5 +1,5 @@
 <script setup>
-import IconeSimples from '../components/IconeSimples.vue'
+import Icones from '../components/Icones.vue'
 
 const criterios = [
   { numero: '01', titulo: 'Pontos', descricao: 'O principal critério: vitória vale 3 pontos, empate vale 1 e derrota não soma.' },
@@ -22,7 +22,7 @@ const criterios = [
     </div>
 
     <section class="intro-card card">
-      <span class="intro-ball"><IconeSimples nome="bola" /></span>
+      <span class="intro-ball"><Icones nome="bola" /></span>
       <div>
         <span class="eyebrow">O formato</span>
         <h2>Todos contra todos. Duas vezes.</h2>
